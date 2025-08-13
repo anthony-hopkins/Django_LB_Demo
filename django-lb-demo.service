@@ -1,0 +1,22 @@
+[Unit]
+Description=Django Load Balancer Demo
+After=network.target
+
+[Service]
+Type=notify
+User=www-data
+Group=www-data
+WorkingDirectory=/path/to/your/django_lb_demo
+Environment=DJANGO_SETTINGS_MODULE=django_lb_demo.production
+Environment=DJANGO_SECRET_KEY=your-secret-key-here
+Environment=DJANGO_ALLOWED_HOSTS=yourdomain.com,www.yourdomain.com
+ExecStart=/path/to/your/django_lb_demo/venv/bin/gunicorn --config gunicorn.conf.py django_lb_demo.wsgi:application
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=5
+PrivateTmp=true
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

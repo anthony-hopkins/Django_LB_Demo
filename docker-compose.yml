@@ -1,0 +1,70 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DJANGO_SETTINGS_MODULE=django_lb_demo.production
+      - DJANGO_SECRET_KEY=your-secret-key-here-change-in-production
+      - DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
+      - GUNICORN_BIND=0.0.0.0:8000
+      - GUNICORN_WORKERS=3
+    volumes:
+      - ./logs:/app/logs
+      - ./staticfiles:/app/staticfiles
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Load balancer testing - multiple instances
+  web2:
+    build: .
+    ports:
+      - "8001:8000"
+    environment:
+      - DJANGO_SETTINGS_MODULE=django_lb_demo.production
+      - DJANGO_SECRET_KEY=your-secret-key-here-change-in-production
+      - DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
+      - GUNICORN_BIND=0.0.0.0:8000
+      - GUNICORN_WORKERS=3
+    volumes:
+      - ./logs:/app/logs
+      - ./staticfiles:/app/staticfiles
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  web3:
+    build: .
+    ports:
+      - "8002:8000"
+    environment:
+      - DJANGO_SETTINGS_MODULE=django_lb_demo.production
+      - DJANGO_SECRET_KEY=your-secret-key-here-change-in-production
+      - DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
+      - GUNICORN_BIND=0.0.0.0:8000
+      - GUNICORN_WORKERS=3
+    volumes:
+      - ./logs:/app/logs
+      - ./staticfiles:/app/staticfiles
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  logs:
+  staticfiles:

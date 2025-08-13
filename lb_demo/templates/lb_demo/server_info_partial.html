@@ -1,0 +1,67 @@
+<!-- Server Information Card -->
+<div class="glass-card rounded-xl p-6 hover:shadow-2xl transition-all duration-300">
+    <div class="flex items-center mb-4">
+        <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse mr-3"></div>
+        <h3 class="text-xl font-semibold text-blue-300">Server Information</h3>
+    </div>
+    
+    <div class="space-y-3">
+        <div class="flex justify-between items-center py-2 border-b border-gray-600/30">
+            <span class="text-gray-300">Hostname:</span>
+            <span class="font-mono text-blue-200">{{ hostname }}</span>
+        </div>
+        
+        <div class="flex justify-between items-center py-2 border-b border-gray-600/30">
+            <span class="text-gray-300">IP Address:</span>
+            <span class="font-mono text-green-200">{{ ip_address }}</span>
+        </div>
+        
+        <div class="flex justify-between items-center py-2 border-b border-gray-600/30">
+            <span class="text-gray-300">Platform:</span>
+            <span class="font-mono text-purple-200 text-sm">{{ platform }}</span>
+        </div>
+    </div>
+</div>
+
+<!-- Client Information Card -->
+<div class="glass-card rounded-xl p-6 hover:shadow-2xl transition-all duration-300">
+    <div class="flex items-center mb-4">
+        <div class="w-3 h-3 bg-blue-400 rounded-full animate-pulse mr-3"></div>
+        <h3 class="text-xl font-semibold text-blue-300">Client Information</h3>
+    </div>
+    
+    <div class="space-y-3">
+        <div class="flex justify-between items-center py-2 border-b border-gray-600/30">
+            <span class="text-gray-300">Client IP:</span>
+            <span class="font-mono text-blue-200">{{ client_ip }}</span>
+        </div>
+        
+        <div class="flex justify-between items-center py-2 border-b border-gray-600/30">
+            <span class="text-gray-300">User Agent:</span>
+            <span class="font-mono text-green-200 text-xs break-all">{{ user_agent }}</span>
+        </div>
+    </div>
+</div>
+
+<!-- Load Balancer Testing Card -->
+<div class="glass-card rounded-xl p-6 hover:shadow-2xl transition-all duration-300">
+    <div class="flex items-center mb-4">
+        <div class="w-3 h-3 bg-purple-400 rounded-full animate-pulse mr-3"></div>
+        <h3 class="text-xl font-semibold text-purple-300">Load Balancer Info</h3>
+    </div>
+    
+    <div class="space-y-3">
+        <div class="text-center py-4">
+            <div class="text-2xl font-bold text-purple-300 mb-2">🔄</div>
+            <p class="text-gray-300 text-sm">
+                Click the refresh button above to test load balancer routing
+            </p>
+        </div>
+        
+        <div class="bg-gray-800/50 rounded-lg p-4">
+            <p class="text-gray-400 text-xs text-center">
+                This page updates in real-time via HTMX without full page reloads
+            </p>
+        </div>
+    </div>
+</div>
