@@ -70,7 +70,7 @@ docker build -t django-lb-demo .
 docker run -p 8000:8000 django-lb-demo
 ```
 
-### Multiple Instances (Load Balancer Testing)
+### Multiple Instances (Local Load Balancer Testing)
 
 ```bash
 # Start 3 instances on different ports
